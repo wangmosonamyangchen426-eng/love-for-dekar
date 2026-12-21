@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f5">
+  <title>For Dekar 💗</title>
+  <style>
+    :root{color-scheme:light;--ink:#63384b;--muted:#936477;--pink:#c94f79;--pink-dark:#a63c63;--line:#f0c7d5;--card:#fffafd}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);background:radial-gradient(ellipse at 12% 8%,#fffafd 0,transparent 34rem),linear-gradient(145deg,#ffe8ef,#fbd7e3);font-family:Georgia,"Times New Roman",serif}
+    #petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .petal{position:absolute;top:-40px;opacity:.7;animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}
+    main{position:relative;z-index:1;display:grid;min-height:100vh;place-items:center;padding:28px 16px}
+    .window{width:min(460px,100%);overflow:hidden;border:1px solid #e8b3c5;border-radius:22px;background:var(--card);box-shadow:0 24px 70px #9f456326,0 5px 16px #9f456314;text-align:center}
+    .bar{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;color:#733d55;background:linear-gradient(100deg,#f6c4d4,#fbe0e9);font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.08em}
+    .dots{letter-spacing:.32em}.inside{padding:26px clamp(20px,6vw,32px) 30px}
+    .hearts{margin:0 0 10px;color:#d66b8d;font:18px/1.4 system-ui,sans-serif;letter-spacing:.45em}
+    .cat{margin:6px 0;font-size:68px;line-height:1.2;filter:drop-shadow(2px 4px 0 #f6d2de)}
+    h1{margin:12px 0;color:var(--pink-dark);font-size:clamp(25px,7vw,30px)}
+    p{font-size:16px;line-height:1.65}.intro{margin:8px 0 20px;color:var(--muted)}
+    .question{margin:20px 0 14px;font-size:20px;font-weight:700}
+    .buttons{display:flex;min-height:58px;align-items:center;justify-content:center;gap:16px;margin:18px 0}
+    button{min-height:46px;border:0;border-radius:12px;padding:12px 21px;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+    button:hover{transform:translateY(-2px)}button:active{transform:translateY(0)}
+    button:focus-visible,input:focus-visible{outline:3px solid #a63c63;outline-offset:3px}
+    .primary{color:white;background:var(--pink);box-shadow:0 4px 0 var(--pink-dark)}.primary:hover{background:#d55d86}
+    .secondary{color:#80475e;background:#f7e5ec}.small{color:var(--muted);font-size:13px}
+    #result[hidden],.letter[hidden]{display:none}
+    #result:not([hidden]){display:block;margin-top:22px;animation:pop .45s ease both}
+    @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+    .letter{margin-top:20px;border:1px dashed #d98aa8;border-radius:14px;padding:18px;background:#fff2f6;line-height:1.75;text-align:left}
+    .letter:not([hidden]){display:block}.letter h2{margin:0 0 12px;color:var(--pink-dark);text-align:center}.letter p{margin-bottom:0}
+    .about{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;text-align:left}.about>p{text-align:center}
+    label{display:block;margin:12px 0 5px;font-size:14px;font-weight:700}
+    input{width:100%;min-height:44px;border:1px solid #e7b5c6;border-radius:10px;padding:10px 12px;color:var(--ink);background:#fff;font:inherit}
+    input::placeholder{color:#ad8796}.about button{display:block;margin:16px auto 0}#saved{min-height:1.5em;text-align:center}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="petals" aria-hidden="true"></div>
+  <main>
+    <section class="window" aria-labelledby="page-title">
+      <div class="bar"><span>♡ LOVE.exe</span><span class="dots" aria-hidden="true">▪ ▪ ▪</span></div>
+      <div class="inside">
+        <div class="hearts" aria-hidden="true">♥ ♡ ♥ ♡ ♥</div>
+        <div class="cat" aria-hidden="true">🐈‍⬛💗</div>
+        <h1 id="page-title">Hey, Dekar! ♡</h1>
+        <p class="intro">I made a tiny little corner of the internet just for you.</p>
+        <div class="question">Will you be mine forever? 💌</div>
+        <div class="buttons">
+          <button class="primary" id="yes" type="button" onclick="sayYes()">YES 💗</button>
+          <button class="secondary" id="no" type="button" onclick="shrinkNo()">NO 🙈</button>
+        </div>
+        <p class="small" id="hint" aria-live="polite">Choose carefully… there's a lot of love here! ♡</p>
+        <div id="result" hidden aria-live="polite">
+          <div class="cat" aria-hidden="true">🐈‍⬛💞🌹</div>
+          <h1>YAYYY! I LOVE YOU! ♡</h1>
+          <p>You just made my whole world happier, Dekar. 💗</p>
+          <button class="primary" type="button" onclick="showLetter()">Open your letter 💌</button>
+        </div>
+        <div class="letter" id="letter" hidden>
+          <h2>To my dearest Dekar 🌷</h2>
+          My love, I don't think words will ever be enough to explain how special you are to me. You make ordinary moments feel beautiful, and even a simple thought of you can make me smile. I love your little habits, your laugh, your personality, and all the tiny things that make you who you are.
+          <br><br>
+          I want to be there for your happy days and your difficult ones. I want to listen to your stories, cheer for your dreams, make you laugh when you need it, and remind you how loved you are. You deserve kindness, patience, honesty, and a love that feels safe.
+          <br><br>
+          Thank you for being you. If I could choose again, I'd still choose you. Today, tomorrow, and all the days after. I love you, Dekar. 💗
+          <p style="text-align:right">Forever yours,<br>Your person ♡</p>
+        </div>
+        <div class="about">
+          <p><b>A little about you, my favourite person 🌸</b></p>
+          <label for="likes">Things you love</label>
+          <input id="likes" placeholder="Your favourite things…">
+          <label for="dislikes">Things you don't like</label>
+          <input id="dislikes" placeholder="Things I should avoid…">
+          <button class="primary" type="button" onclick="saveAnswers()">Save my answers 💕</button>
+          <p class="small" id="saved" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    let noScale=1,yesScale=1;
+    function shrinkNo(){
+      noScale=Math.max(.12,noScale-.16);yesScale=Math.min(2.1,yesScale+.12);
+      const no=document.getElementById('no'),yes=document.getElementById('yes');
+      no.style.transform=`scale(${noScale})`;no.style.opacity=Math.max(.25,noScale);
+      yes.style.transform=`scale(${yesScale})`;
+      document.getElementById('hint').textContent=noScale<=.13?'The YES button is waiting for you! 💗':'Hehe… are you sure? 🙈';
+      if(noScale<=.13){no.disabled=true;no.style.cursor='not-allowed'}
+    }
+    function sayYes(){
+      document.getElementById('result').hidden=false;
+      document.getElementById('hint').textContent='You made me the happiest person! 💞';
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<35;i++)makePetal(true)}
+    }
+    function showLetter(){document.getElementById('letter').hidden=false}
+    function saveAnswers(){
+      const likes=document.getElementById('likes').value.trim(),dislikes=document.getElementById('dislikes').value.trim();
+      document.getElementById('saved').textContent=(likes||dislikes)?'Your answers are saved on this page, sweetheart! 💗':'Write a little something first 💕';
+    }
+    function makePetal(burst=false){
+      const petal=document.createElement('span');petal.className='petal';
+      petal.textContent=['🌸','💗','🌹','💕'][Math.floor(Math.random()*4)];
+      petal.style.left=`${Math.random()*100}%`;
+      petal.style.animationDuration=`${burst?2+Math.random()*3:7+Math.random()*8}s`;
+      petal.style.fontSize=`${14+Math.random()*16}px`;
+      document.getElementById('petals').appendChild(petal);setTimeout(()=>petal.remove(),12000);
+    }
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<18;i++)setTimeout(makePetal,i*350)}
+  </script>
+</body>
+</html>
